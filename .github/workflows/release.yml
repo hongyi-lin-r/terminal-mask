@@ -1,0 +1,37 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Verify git tag matches manifest version
+        shell: bash
+        run: |
+          MANIFEST_VER=$(node -p "JSON.parse(require('fs').readFileSync('src/manifest.json','utf8')).version")
+          if [ "$GITHUB_REF_NAME" != "v${MANIFEST_VER}" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match src/manifest.json version v${MANIFEST_VER}" >&2
+            exit 1
+          fi
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - run: npm run check
+      - run: npm run zip
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
+        with:
+          files: terminal-mask-*.zip
+          generate_release_notes: true

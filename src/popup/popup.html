@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="stealth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>terminal-mask</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="header">
+      <div class="brand">
+        <span class="prompt-chevron">&gt;_</span>
+        <span class="brand-name">terminal-mask</span>
+      </div>
+      <span id="status-badge" class="badge off">OFF</span>
+    </header>
+
+    <section class="panel" id="site-panel">
+      <div class="panel-label">CURRENT SITE</div>
+      <div id="site-host" class="site-host">loading...</div>
+
+      <div id="excluded-banner" class="excluded-banner hidden">
+        <div class="excluded-text">
+          Excluded by rule: <strong id="excluded-rule"></strong>
+        </div>
+        <button id="btn-unexclude-current" class="btn accent" type="button">[ Unexclude Site ]</button>
+      </div>
+
+      <div id="site-actions" class="row-actions">
+        <button id="btn-toggle-site" class="btn primary flex-1" type="button">[ Enable on Site ]</button>
+        <button id="btn-exclude-current" class="btn warn" type="button" title="Add this domain to Excluded Sites">[ Exclude ]</button>
+      </div>
+
+      <div id="unsupported-note" class="dim-note hidden">
+        Browser internal pages cannot be masked.
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-label">RENDER MODE</div>
+      <div class="segmented" id="mode-group">
+        <button type="button" class="seg-btn" data-mode="dom">Live DOM Mask</button>
+        <button type="button" class="seg-btn" data-mode="tui">TUI Reader</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-label">THEME</div>
+      <div class="grid-2" id="theme-group">
+        <button type="button" class="seg-btn" data-theme="stealth">Stealth Dev</button>
+        <button type="button" class="seg-btn" data-theme="crt">Green CRT</button>
+        <button type="button" class="seg-btn" data-theme="amber">Retro Amber</button>
+        <button type="button" class="seg-btn" data-theme="solarized">Solarized</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-label">IMAGES &amp; MEDIA</div>
+      <div class="grid-2" id="image-group">
+        <button type="button" class="seg-btn" data-img="tags">[IMG: alt] Tags</button>
+        <button type="button" class="seg-btn" data-img="ascii">ASCII / Dither</button>
+        <button type="button" class="seg-btn" data-img="hide">Hide All</button>
+        <button type="button" class="seg-btn" data-img="show">Dimmed Inline</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-label">OPTIONS</div>
+      <label class="toggle-row">
+        <span>Global Default (all non-excluded sites)</span>
+        <input type="checkbox" id="chk-global">
+      </label>
+      <label class="toggle-row">
+        <span>Disguise Tab Title &amp; Favicon</span>
+        <input type="checkbox" id="chk-disguise">
+      </label>
+      <label class="toggle-row">
+        <span>Vim Scroll Keys (j/k/u/d/gg/G)</span>
+        <input type="checkbox" id="chk-vim">
+      </label>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header-row">
+        <span class="panel-label">EXCLUDED SITES (<span id="excl-count">0</span>)</span>
+        <span class="dim-hint">domains, *.glob, path*</span>
+      </div>
+      <form id="excl-form" class="excl-form">
+        <input
+          id="excl-input"
+          class="excl-input"
+          type="text"
+          placeholder="figma.com, *.google.com, localhost:3000"
+          autocomplete="off"
+          spellcheck="false"
+        >
+        <button type="submit" class="btn accent">+ Add</button>
+      </form>
+      <ul id="excl-list" class="excl-list"></ul>
+    </section>
+
+    <footer class="footer">
+      <span><code>Alt+M</code> toggle</span>
+      <span><code>Alt+T</code> mode</span>
+      <span><code>:</code> cmd</span>
+      <span><code>/</code> find</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

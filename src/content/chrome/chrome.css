@@ -1,0 +1,161 @@
+* { box-sizing: border-box; }
+
+.tm-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  z-index: 2147483647;
+  font-family: var(--tm-font);
+  font-size: 12px;
+  line-height: 1;
+  background: var(--tm-bg-alt);
+  color: var(--tm-fg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px;
+  gap: 10px;
+  user-select: none;
+}
+
+.tm-top {
+  top: 0;
+  height: 30px;
+  border-bottom: 1px solid var(--tm-border);
+}
+
+.tm-bottom {
+  bottom: 0;
+  height: 32px;
+  border-top: 1px solid var(--tm-border);
+}
+
+.tm-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.tm-path {
+  color: var(--tm-accent2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 48vw;
+}
+
+.tm-path-host {
+  color: var(--tm-accent);
+}
+
+.tm-tab {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--tm-dim);
+  font-family: var(--tm-font);
+  font-size: 11.5px;
+  padding: 3px 6px;
+  cursor: pointer;
+}
+
+.tm-tab:hover {
+  color: var(--tm-fg);
+  border-color: var(--tm-border);
+}
+
+.tm-tab.active {
+  background: var(--tm-bg-elevated);
+  color: var(--tm-accent2);
+  border-color: var(--tm-border);
+  font-weight: 700;
+}
+
+.tm-chip {
+  background: var(--tm-bg-elevated);
+  border: 1px solid var(--tm-border);
+  color: var(--tm-dim);
+  font-family: var(--tm-font);
+  font-size: 11px;
+  padding: 3px 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.tm-chip:hover {
+  border-color: var(--tm-accent);
+  color: var(--tm-fg);
+}
+
+.tm-chip.danger:hover {
+  border-color: var(--tm-danger);
+  color: var(--tm-danger);
+}
+
+.tm-mode-pill {
+  background: var(--tm-accent2);
+  color: #000000;
+  font-weight: 700;
+  padding: 3px 7px;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+.tm-status-msg {
+  color: var(--tm-dim);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 56vw;
+  cursor: text;
+}
+
+.tm-status-msg.highlight {
+  color: var(--tm-warn);
+}
+
+.tm-status-pos {
+  color: var(--tm-accent);
+  font-weight: 700;
+  min-width: 38px;
+  text-align: right;
+}
+
+.tm-prompt-wrap {
+  display: none;
+  align-items: center;
+  width: 100%;
+  gap: 6px;
+}
+
+.tm-prompt-wrap.open {
+  display: flex;
+}
+
+.tm-prompt-prefix {
+  color: var(--tm-accent2);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.tm-prompt-input {
+  flex: 1 1 auto;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--tm-fg);
+  font-family: var(--tm-font);
+  font-size: 12.5px;
+  caret-color: var(--tm-accent2);
+}
+
+.tm-prompt-hint {
+  color: var(--tm-dim);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.tm-hidden {
+  display: none !important;
+}

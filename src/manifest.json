@@ -1,0 +1,50 @@
+{
+  "manifest_version": 3,
+  "name": "terminal-mask",
+  "version": "1.1.0",
+  "minimum_chrome_version": "114",
+  "description": "Transform any website into an interactive terminal with Live DOM Mask, Lynx-style TUI Reader, Video PiP, 4 themes, and site exclusion.",
+  "permissions": [
+    "storage",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "terminal-mask",
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "commands": {
+    "toggle-mask": {
+      "suggested_key": {
+        "default": "Alt+M",
+        "mac": "Alt+M"
+      },
+      "description": "Toggle terminal-mask on the current site"
+    },
+    "switch-mode": {
+      "suggested_key": {
+        "default": "Alt+T",
+        "mac": "Alt+T"
+      },
+      "description": "Switch between Live DOM Mask and TUI Reader mode"
+    }
+  }
+}

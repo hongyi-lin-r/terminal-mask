@@ -1,0 +1,23 @@
+{
+  "name": "terminal-mask",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Transform any website into an interactive terminal with Live DOM Mask, Lynx-style TUI Reader, Video PiP, 4 themes, and site exclusion.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:e2e": "node scripts/build.mjs --e2e",
+    "dev": "node scripts/build.mjs --watch",
+    "test": "node --test",
+    "check": "node scripts/check-integrity.mjs",
+    "zip": "node scripts/package-zip.mjs",
+    "icons": "node scripts/generate-icons.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

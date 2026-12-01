@@ -1,0 +1,15 @@
+# Build outputs & packages
+dist/
+*.zip
+
+# Dependencies & caches
+node_modules/
+.npm/
+
+# OS & editor junk (macOS / Windows / Linux)
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+.idea/
+.vscode/*.log

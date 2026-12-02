@@ -67,10 +67,15 @@ export function positionPreview(event) {
 }
 
 export function showPreview(src, captionText, event) {
-  if (!src) return;
+  if (!src && !captionText) return;
   ensurePreviewBox();
   previewCaption.textContent = captionText || src;
-  if (previewImg.src !== src) previewImg.src = src;
+  if (src) {
+    if (previewImg.src !== src) previewImg.src = src;
+    previewImg.style.display = 'block';
+  } else {
+    previewImg.style.display = 'none';
+  }
   previewBox.style.display = 'block';
   positionPreview(event);
 }

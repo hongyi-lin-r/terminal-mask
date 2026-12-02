@@ -388,6 +388,7 @@ function startTuiMutationObserver() {
           node.id !== 'terminal-mask-root' &&
           node.id !== 'terminal-mask-tui-root' &&
           node.id !== 'tm-hover-preview-host' &&
+          node.id !== 'tm-media-portal' &&
           node.id !== 'terminal-mask-toast-root' &&
           node.getAttribute('data-tm-injected') !== 'true'
         ) {

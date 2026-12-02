@@ -43,7 +43,7 @@ const domSearch = createTextSearch({
   highlightName: 'tm-search-hit',
   currentHighlightName: 'tm-search-hit-current',
   useCustomHighlights: true,
-  excludeSelector: '#terminal-mask-root, #terminal-mask-tui-root, #tm-hover-preview-host, script, style, noscript, textarea, input',
+  excludeSelector: '#terminal-mask-root, #terminal-mask-tui-root, #tm-hover-preview-host, #tm-media-portal, script, style, noscript, textarea, input',
   markInjectedAttr: true
 });
 

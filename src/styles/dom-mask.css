@@ -222,11 +222,11 @@ html[data-terminal-mask="dom"] body [data-tm-media-state="ascii-canvas"] {
   display: none !important;
 }
 
-/* Collapsed <video> stays alive in Chrome compositor (1x1 invisible) so PiP works smoothly */
+/* Collapsed <video> stays alive & in-viewport in Chrome compositor so PiP and MSE loaders work */
 html[data-terminal-mask="dom"] body [data-tm-media-state="vid-collapsed"] {
   position: fixed !important;
-  top: -4px !important;
-  left: -4px !important;
+  top: 0 !important;
+  left: 0 !important;
   width: 1px !important;
   height: 1px !important;
   opacity: 0.001 !important;
@@ -234,6 +234,30 @@ html[data-terminal-mask="dom"] body [data-tm-media-state="vid-collapsed"] {
   overflow: hidden !important;
   clip-path: inset(50%) !important;
   z-index: -1 !important;
+}
+
+/* Overlay-player <video> (Instagram Reels, Threads, X, TikTok) stays in-place so IntersectionObserver buffers metadata */
+html[data-terminal-mask="dom"] body [data-tm-media-state="vid-collapsed-inplace"] {
+  opacity: 0.001 !important;
+  pointer-events: none !important;
+  filter: none !important;
+}
+
+/* Inline flow anchor reserving pill space for non-overlay videos */
+html[data-terminal-mask="dom"] body .tm-video-anchor {
+  display: inline-block !important;
+  width: 280px !important;
+  height: 26px !important;
+  margin: 4px 4px 4px 0 !important;
+  vertical-align: middle !important;
+  pointer-events: none !important;
+}
+
+/* Restored background-image thumbnail in img:show mode */
+html[data-terminal-mask="dom"] body [data-tm-media-state="bg-show"] {
+  background-image: var(--tm-bg-img) !important;
+  background-size: cover !important;
+  background-position: center !important;
 }
 
 html[data-terminal-mask="dom"] body [data-tm-media-state="icon"] {
@@ -265,6 +289,13 @@ html[data-terminal-mask="dom"] body [data-tm-media-state="show"] {
   border: 1px solid var(--tm-border) !important;
 }
 
+html[data-terminal-mask="dom"] body video[data-tm-media-state="show"] {
+  filter: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+
 html[data-terminal-mask="dom"] body [data-tm-media-state="expanded"] {
   display: inline-block !important;
   max-width: 100% !important;
@@ -272,9 +303,27 @@ html[data-terminal-mask="dom"] body [data-tm-media-state="expanded"] {
   filter: none !important;
 }
 
+html[data-terminal-mask="dom"] body video[data-tm-media-state="expanded"] {
+  display: block !important;
+  position: relative !important;
+  z-index: 2147483640 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  background-color: #000000 !important;
+}
+
+html[data-terminal-mask="dom"] body [data-tm-vid-elevated="1"] {
+  z-index: 2147483640 !important;
+  pointer-events: auto !important;
+}
+
 /* [IMG: alt] interactive tag badge */
 html[data-terminal-mask="dom"] body .tm-media-tag {
   display: inline-block !important;
+  position: relative !important;
+  z-index: 1000 !important;
+  pointer-events: auto !important;
   font-family: var(--tm-font) !important;
   font-size: 12px !important;
   line-height: 1.4 !important;
@@ -395,6 +444,9 @@ html[data-terminal-mask="dom"] body mark.tm-search-hit.tm-search-hit-current {
 html[data-terminal-mask="dom"] body .tm-img-viewer,
 html[data-terminal-mask="dom"] body a .tm-img-viewer {
   display: inline-block !important;
+  position: relative !important;
+  z-index: 1000 !important;
+  pointer-events: auto !important;
   max-width: 100% !important;
   margin: 6px 0 !important;
   background-color: var(--tm-bg-alt) !important;

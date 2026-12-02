@@ -4,7 +4,8 @@ import {
   mountMedia,
   scanMediaTree,
   setMediaMode,
-  teardownMedia
+  teardownMedia,
+  updateMediaTheme
 } from '../media/index.js';
 import {
   applySolidSurfaceWrites,
@@ -171,6 +172,7 @@ function bindBodyObserver() {
           node.id !== 'terminal-mask-root' &&
           node.id !== 'terminal-mask-tui-root' &&
           node.id !== 'tm-hover-preview-host' &&
+          node.id !== 'tm-media-portal' &&
           node.getAttribute('data-tm-injected') !== 'true'
         ) {
           pendingNodes.add(node);
@@ -255,6 +257,7 @@ export function updateDomMask(resolved) {
     compactRawUriLinks(document.body);
   }
   setMediaMode(resolved.imageMode);
+  updateMediaTheme();
   if (document.body) scanMediaTree(document.body);
   applyTabDisguise(Boolean(resolved.disguiseTab));
 }

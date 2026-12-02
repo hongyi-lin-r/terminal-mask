@@ -11,6 +11,7 @@ function isOwnElement(el) {
     el.id === 'terminal-mask-root' ||
     el.id === 'terminal-mask-tui-root' ||
     el.id === 'tm-hover-preview-host' ||
+    el.id === 'tm-media-portal' ||
     el.getAttribute('data-tm-injected') === 'true'
   );
 }

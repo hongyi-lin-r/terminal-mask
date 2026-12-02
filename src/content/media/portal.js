@@ -9,6 +9,8 @@ let layerEl = null;
 let lightboxEl = null;
 let layoutRafId = 0;
 let listenersBound = false;
+let intersectionObs = null;
+let resizeObs = null;
 
 // Map<id, { id, anchorEl, targetEl, wrapperEl, offsetX, offsetY, clampInBox, onCleanup }>
 const entries = new Map();
@@ -51,6 +53,17 @@ function ensurePortal() {
     listenersBound = true;
     window.addEventListener('scroll', schedulePortalLayout, { passive: true, capture: true });
     window.addEventListener('resize', schedulePortalLayout, { passive: true });
+    document.addEventListener('transitionend', schedulePortalLayout, { passive: true, capture: true });
+    document.addEventListener('pointerup', schedulePortalLayout, { passive: true, capture: true });
+  }
+
+  if (!intersectionObs && typeof IntersectionObserver === 'function') {
+    intersectionObs = new IntersectionObserver(() => schedulePortalLayout(), {
+      threshold: [0, 0.05, 0.25, 0.5, 1]
+    });
+  }
+  if (!resizeObs && typeof ResizeObserver === 'function') {
+    resizeObs = new ResizeObserver(() => schedulePortalLayout());
   }
 }
 
@@ -114,6 +127,11 @@ function layoutNow() {
     y = Math.max(topSafe, Math.min(y, bottomSafe - 28));
 
     item.wrapperEl.classList.remove('hidden');
+    if (item.clampInBox && rect.width >= 140) {
+      item.wrapperEl.style.maxWidth = `${Math.max(140, Math.min(440, Math.round(rect.width - 12)))}px`;
+    } else {
+      item.wrapperEl.style.maxWidth = '';
+    }
     item.wrapperEl.style.transform = `translate3d(${Math.round(x)}px, ${Math.round(y)}px, 0)`;
   }
 }
@@ -156,6 +174,21 @@ export function registerPortalEntry({
     onCleanup
   });
 
+  if (intersectionObs && anchorEl) {
+    try {
+      intersectionObs.observe(anchorEl);
+    } catch (_) {
+      // Ignore
+    }
+  }
+  if (resizeObs && anchorEl) {
+    try {
+      resizeObs.observe(anchorEl);
+    } catch (_) {
+      // Ignore
+    }
+  }
+
   schedulePortalLayout();
   return id;
 }
@@ -164,6 +197,20 @@ export function removePortalEntry(id) {
   const item = entries.get(id);
   if (!item) return;
   entries.delete(id);
+  if (intersectionObs && item.anchorEl) {
+    try {
+      intersectionObs.unobserve(item.anchorEl);
+    } catch (_) {
+      // Ignore
+    }
+  }
+  if (resizeObs && item.anchorEl) {
+    try {
+      resizeObs.unobserve(item.anchorEl);
+    } catch (_) {
+      // Ignore
+    }
+  }
   if (item.wrapperEl && item.wrapperEl.parentNode) {
     item.wrapperEl.parentNode.removeChild(item.wrapperEl);
   }
@@ -226,6 +273,16 @@ export function teardownPortal() {
     listenersBound = false;
     window.removeEventListener('scroll', schedulePortalLayout, { capture: true });
     window.removeEventListener('resize', schedulePortalLayout);
+    document.removeEventListener('transitionend', schedulePortalLayout, { capture: true });
+    document.removeEventListener('pointerup', schedulePortalLayout, { capture: true });
+  }
+  if (intersectionObs) {
+    intersectionObs.disconnect();
+    intersectionObs = null;
+  }
+  if (resizeObs) {
+    resizeObs.disconnect();
+    resizeObs = null;
   }
   if (portalHost && portalHost.parentNode) {
     portalHost.parentNode.removeChild(portalHost);

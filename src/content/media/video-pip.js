@@ -110,10 +110,11 @@ export function findVideoPlayerBox(videoEl) {
   for (let depth = 0; cur && depth < 5; depth += 1, cur = cur.parentElement) {
     const tag = (cur.tagName || '').toUpperCase();
     if (tag === 'BODY' || tag === 'HTML' || tag === 'MAIN') break;
-    // Skip containers that hold lots of article paragraphs
+    // Never walk up into a multi-video carousel/feed container or article wrapper
+    if (cur.querySelectorAll('video').length > 1) break;
     if (cur.querySelectorAll('p').length >= 3) break;
+
     const rect = cur.getBoundingClientRect();
-    if (rect.width < 110 || rect.height < 80) continue;
     if (rect.height > vh * 1.15 && rect.width > vw * 0.92) break;
 
     const cs = window.getComputedStyle(cur);
@@ -126,8 +127,13 @@ export function findVideoPlayerBox(videoEl) {
       cs.overflow === 'clip';
 
     if (isPositionedOrClipped) {
-      best = cur;
-      if (hasOverlaySiblings) return cur;
+      if (rect.width >= 110 && rect.height >= 80) {
+        best = cur;
+        if (hasOverlaySiblings) return cur;
+      } else if (!best) {
+        // Fallback for off-screen / lazy carousel slide before layout finishes
+        best = cur;
+      }
     }
   }
 
@@ -386,10 +392,10 @@ export function mountVideoPipControl(videoEl, mediaId, baseLabel, playerBox) {
   inlineBtn.textContent = 'inline';
   inlineBtn.title = 'Toggle inline video player';
 
-  const cleanBase = baseLabel.replace(/\]$/, '');
+  const rawBase = baseLabel.replace(/\]$/, '');
+  const cleanBase = rawBase === '[VID: video' ? '[VID' : rawBase;
 
   function refreshLabel(extraMsg) {
-    if (!bar.isConnected) return;
     const inPip = document.pictureInPictureElement === videoEl;
     pipBtn.classList.toggle('in-pip', inPip);
     if (extraMsg) {
@@ -399,8 +405,8 @@ export function mountVideoPipControl(videoEl, mediaId, baseLabel, playerBox) {
     const dur = formatVideoTime(videoEl.duration);
     const durPart = dur ? ` ${dur}` : '';
     pipBtn.textContent = inPip
-      ? `${cleanBase}${durPart} • IN PiP (click to exit)]`
-      : `${cleanBase}${durPart} • click for PiP]`;
+      ? `${cleanBase}${durPart} • IN PiP]`
+      : `${cleanBase}${durPart} • PiP]`;
   }
 
   refreshLabel();

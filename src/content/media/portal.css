@@ -27,6 +27,12 @@
   align-items: center;
   max-width: min(460px, calc(100vw - 24px));
   will-change: transform;
+  z-index: 1;
+}
+
+.tm-portal-item:hover,
+.tm-portal-item:focus-within {
+  z-index: 2;
 }
 
 .tm-portal-item.hidden {
